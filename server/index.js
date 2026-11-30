@@ -132,7 +132,7 @@ app.get('/api/config', (req, res) => res.json({ devMode: config.DEV_MODE, public
 app.get('/site.webmanifest', (req, res) => {
   res.type('application/manifest+json').set('Cache-Control', 'no-cache').send(JSON.stringify({
     name: NAME, short_name: NAME, description: '1v1 mind games in the browser.',
-    start_url: '/', display: 'standalone', background_color: themes.token('ui-sky'), theme_color: themes.token('ui-sky'),
+    start_url: '/', display: 'fullscreen', orientation: 'landscape', background_color: themes.token('ui-sky'), theme_color: themes.token('ui-sky'),
     icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
   }));
 });

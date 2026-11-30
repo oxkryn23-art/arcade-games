@@ -209,6 +209,8 @@ dialog input, .claim-row input {
   width: 100%; background: var(--ui-cream-2); color: var(--ui-ink); border: 2px solid var(--edge); border-radius: var(--r-sm); padding: 10px 12px;
 }
 dialog input:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
+/* a phone zooms the page into a text field under 16 px and leaves it zoomed: never under 16 px on touch */
+@media (pointer: coarse) { input:not([type]), input[type="text"], textarea { font-size: max(16px, 1em) !important; } }
 .w-head { font-size: 18px; margin: 16px 0 8px; }
 .modal-body > .w-head:first-child { margin-top: 0; }
 /* an input with a small button beside it (the nickname + dice) */

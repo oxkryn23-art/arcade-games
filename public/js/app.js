@@ -947,15 +947,30 @@
     mq.addEventListener?.('change', apply);
     apply();
   }
-  function goLandscape() {
-    if (!window.matchMedia?.('(pointer: coarse)').matches || Math.min(screen.width, screen.height) > 900) return;
+  // A phone goes fullscreen in landscape on the first tap (a browser allows it only inside a tap), and again on the
+  // next tap after the player turns it back to landscape; it stays until the player leaves it. Leaving it by hand
+  // (the back gesture) is respected: only the play buttons ask again then. iOS Safari can't (the home-screen app can).
+  const isPhone = () => window.matchMedia?.('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 900;
+  let leftByHand = false, wasFull = false;
+  document.addEventListener('fullscreenchange', () => {
+    if (document.fullscreenElement) wasFull = true;
+    else if (wasFull) { wasFull = false; leftByHand = true; }
+  });
+  function goLandscape(force = false) {
+    if (!isPhone()) return;
+    if (!force && leftByHand) return;
+    if (force) leftByHand = false;
     const lock = () => { try { screen.orientation?.lock?.('landscape')?.catch?.(() => {}); } catch { /* not supported */ } };
     const el = document.documentElement;
     if (document.fullscreenElement || !el.requestFullscreen) { lock(); return; }
     try { el.requestFullscreen({ navigationUI: 'hide' }).then(lock, () => {}); } catch { /* not allowed */ }
   }
   const PLAY_STARTS = '#btnPlay, #btnDemo, #btnFind, #btnAi, #resAgain, #ccFoot [data-cc="accept"]';
-  document.addEventListener('click', (e) => { if (e.target.closest?.(PLAY_STARTS)) goLandscape(); }, true);
+  const LANDSCAPE = () => !window.matchMedia?.(PORTRAIT_MQ).matches;
+  document.addEventListener('click', (e) => {
+    if (e.target.closest?.(PLAY_STARTS)) goLandscape(true);
+    else if (LANDSCAPE() && !e.target.closest?.('input, textarea, select')) goLandscape();
+  }, true);
 
   // ---------------- wiring ----------------
   function bindSound() {

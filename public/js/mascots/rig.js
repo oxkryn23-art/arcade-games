@@ -196,6 +196,10 @@
       if (r.dead) { live.delete(r); continue; }
       if (!r.root.isConnected) { if (r.seen) { r.destroy(); } continue; }
       r.seen = true;
+      // a rig in a hidden view (display: none: another page, a closed dialog) skips its idle frames; a running tween
+      // always plays. Visibility is checked about twice a second, not every frame.
+      if (!(now < r.visAt)) { r.visAt = now + 500; r.vis = r.root.checkVisibility ? r.root.checkVisibility() : true; }
+      if (!r.vis && !r.tw) continue;
       r.frame(now);
     }
     if (live.size) raf = requestAnimationFrame(tick);
