@@ -86,7 +86,7 @@ function offlineIndex(html) {
   swap('<p class="side-sub" id="sideSub">Matched with the first player who shares one of your games.</p>', '<p class="side-sub" id="sideSub">You play against the AI, a random one of your games.</p>');
   html = html.replace(/<button([^>]*?)\sdata-challenge>/g, '<button$1 data-challenge hidden>');
   swap('<div class="side-sep" aria-hidden="true"></div>', '');
-  const note = `<span class="foot-note"><span>Static demo on GitHub Pages: the server runs in your browser, so you play against the AI. Online 1v1 and challenge links need the Node server: <a href="${REPO_URL}">source on GitHub</a>.</span></span>`;
+  const note = `<span class="foot-note"><span>Online 1v1 and challenge links need the <a href="${REPO_URL}">Node server</a>.</span></span>`;
   html = html.replace(/(<footer class="site-foot">[\s\S]*?)(<\/footer>)/g, `$1${note}$2`);
   return html;
 }
